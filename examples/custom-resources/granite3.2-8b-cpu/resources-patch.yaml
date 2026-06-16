@@ -1,0 +1,14 @@
+apiVersion: serving.kserve.io/v1beta1
+kind: InferenceService
+metadata:
+  name: granite32-8b-cpu
+spec:
+  predictor:
+    model:
+      resources:
+        limits:
+          cpu: '12'
+          memory: 48Gi
+        requests:
+          cpu: '8'
+          memory: 32Gi
