@@ -1,0 +1,14 @@
+apiVersion: serving.kserve.io/v1beta1
+kind: InferenceService
+metadata:
+  name: llama32-1b-cpu
+spec:
+  predictor:
+    model:
+      resources:
+        limits:
+          cpu: '8'
+          memory: 48Gi
+        requests:
+          cpu: '4'
+          memory: 44Gi

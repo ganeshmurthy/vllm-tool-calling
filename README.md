@@ -116,6 +116,32 @@ Deploy the LLM on the target hardware:
 oc apply -n $PROJECT -k vllm-tool-calling/$MODEL/$DEVICE
 ```
 
+#### Using Resource Overlays
+
+The default configurations use conservative CPU and memory settings to ensure compatibility with a wide range of cluster sizes. If you have a cluster with more resources available, you can deploy higher-resource configurations using overlays.
+
+**Deploy with default resources (base configuration):**
+```bash
+oc apply -n $PROJECT -k vllm-tool-calling/$MODEL/$DEVICE
+```
+
+**Deploy with high-memory overlay (for production workloads):**
+```bash
+# Example for granite3.2-8b
+oc apply -n $PROJECT -k vllm-tool-calling/granite3.2-8b/overlays/cpu-high-memory
+
+# Example for llama3.2-1b
+oc apply -n $PROJECT -k vllm-tool-calling/llama3.2-1b/overlays/cpu-high-memory
+
+# Example for llama3.2-3b
+oc apply -n $PROJECT -k vllm-tool-calling/llama3.2-3b/overlays/cpu-high-memory
+```
+
+**Available overlays:**
+- `cpu-high-memory`: Higher CPU and memory allocations for better performance with larger workloads
+
+See the `overlays/README.md` file in each model directory for detailed resource specifications and usage instructions.
+
 
 ### Check the deployment
 
